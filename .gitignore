@@ -133,3 +133,9 @@ dmypy.json
 .vscode/
 
 **/aoc_session.json
+
+# .NET build output
+[Bb]in/
+[Oo]bj/
+TestResults/
+*.user
