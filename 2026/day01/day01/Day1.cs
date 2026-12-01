@@ -36,6 +36,23 @@ public static class Day1
 
     public static long Part2(List<int> input)
     {
-        return 0;
+        var first =  new Tuple<int, int>(0, int.MaxValue);
+        var second = new Tuple<int, int>(0, int.MaxValue);
+        var third = new Tuple<int, int>(0, int.MaxValue);
+
+        var currentDict = new Dictionary<int, int>();
+        foreach (var number in input)
+        {   
+            if (!currentDict.TryGetValue(number, out int value))
+            {
+                value = 0;
+
+                currentDict[number] = value;
+            }
+            currentDict[number] = ++value;
+        }
+
+        var sortedByValue = currentDict.OrderBy(v => v.Value).ToList();
+        return sortedByValue[0].Key * sortedByValue[1].Key * sortedByValue[2].Key;
     }
 }

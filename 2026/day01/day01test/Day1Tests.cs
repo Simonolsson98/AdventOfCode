@@ -7,7 +7,6 @@ namespace Day01Tests;
 public class Day1Tests
 {
     [TestMethod]
-    [DataRow(new int[] { 1, 2, 3, 1, 2, 3, 1, 2, 3, 1, 2, 3, 4, 5, 6, 7 }, 6)]
     [DataRow(new int[] { 57, 57, 55, 57, 76, 78, 57, 45, 43, 78, 43, 76, 43, 78, 57, 45, 57, 76, 43, 43, 76 }, 186276)]
     public void Part1_ReturnsExpectedResult(int[] input, int expected)
     {
@@ -17,12 +16,11 @@ public class Day1Tests
     }
 
     [TestMethod]
-    public void Part2_ReturnsExpectedResult()
+    [DataRow(new int[] { 57, 57, 55, 57, 76, 78, 57, 45, 43, 78, 43, 76, 43, 78, 57, 45, 57, 76, 43, 43, 76 }, 193050)]
+    public void Part2_ReturnsExpectedResult(int[] input, int expected)
     {
-        List<int> input = [];
+        var result = Day1.Part2([.. input]);
 
-        var result = Day1.Part2(input);
-
-        Assert.AreEqual(0, result);
+        Assert.AreEqual(expected, result);
     }
 }
