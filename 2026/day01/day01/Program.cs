@@ -1,5 +1,5 @@
 using System.Diagnostics;
-using Day01;
+using day01test;
 
 var inputPath = Path.GetFullPath(
     Path.Combine(
@@ -22,15 +22,15 @@ var input = File.ReadAllText(inputPath)
     .ToList();
 
 var start = Stopwatch.StartNew();
-var part1 = Day1.Part1(input);
+var part1 = Day01.Part1(input);
 start.Stop();
 
-Console.WriteLine($"Day 1 Solution (Part 1): {part1}");
+Console.WriteLine($"Day 01 Solution (Part 1): {part1}");
 Console.WriteLine($"Part 1 execution time: {start.Elapsed.TotalMicroseconds:F2}µs");
 
 start.Restart();
-var part2 = Day1.Part2(input);
+var part2 = Day01.Part2(input);
 start.Stop();
 
-Console.WriteLine($"Day 1 Solution (Part 2): {part2}");
+Console.WriteLine($"Day 01 Solution (Part 2): {part2}");
 Console.WriteLine($"Part 2 execution time: {start.Elapsed.TotalMicroseconds:F2}µs");

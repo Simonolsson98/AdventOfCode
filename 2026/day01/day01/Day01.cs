@@ -1,6 +1,6 @@
-namespace Day01;
+namespace day01test;
 
-public static class Day1
+public static class Day01
 {
     public static long Part1(List<int> input)
     {
