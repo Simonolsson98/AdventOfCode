@@ -1,7 +1,4 @@
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using day01test;
-
-namespace day01testTests;
+namespace day01test;
 
 [TestClass]
 public class Day01Tests
