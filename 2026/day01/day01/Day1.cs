@@ -2,12 +2,39 @@ namespace Day01;
 
 public static class Day1
 {
-    public static long Part1(string input)
+    public static long Part1(List<int> input)
     {
-        return 0;
+        var most = new Tuple<int, int>(0, 0);
+        var secondMost = new Tuple<int, int>(0, 0);
+        var thirdMost = new Tuple<int, int>(0, 0);
+
+        var currentDict = new Dictionary<int, int>();
+        foreach (var number in input)
+        {   
+            if (!currentDict.TryGetValue(number, out int value))
+            {
+                value = 0;
+
+                currentDict[number] = value;
+            }
+            currentDict[number] = ++value;
+
+            if (value > most.Item2)
+            {
+                most = new Tuple<int, int>(number, value);
+            } else if (value > secondMost.Item2)
+            {
+                secondMost = new Tuple<int, int>(number, value);
+            } else if (value > thirdMost.Item2)
+            {
+                thirdMost = new Tuple<int, int>(number, value);
+            }
+        }
+
+        return most.Item1 * secondMost.Item1 * thirdMost.Item1;
     }
 
-    public static long Part2(string input)
+    public static long Part2(List<int> input)
     {
         return 0;
     }

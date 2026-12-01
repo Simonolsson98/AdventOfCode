@@ -16,7 +16,10 @@ if (!File.Exists(inputPath))
     return;
 }
 
-var input = File.ReadAllText(inputPath);
+var input = File.ReadAllText(inputPath)
+    .Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries)
+    .Select(int.Parse)
+    .ToList();
 
 var start = Stopwatch.StartNew();
 var part1 = Day1.Part1(input);
