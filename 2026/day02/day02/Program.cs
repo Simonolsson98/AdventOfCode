@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using day02test;
 
 var inputPath = Path.GetFullPath(

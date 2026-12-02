@@ -4,13 +4,15 @@ namespace day02test;
 public class Day02Tests
 {
     [TestMethod]
-    public void Part1_ReturnsExpectedResult()
+    [DataRow("obbvb", 16)]
+    [DataRow("roygbv", 11)]
+    [DataRow("vbgyor", 30)]
+    [DataRow("vvvvvv", 35)]
+    public void Part1_ReturnsExpectedResult(string input, int expectedResult)
     {
-        var input = "";
-
         var result = Day02.Part1(input);
 
-        Assert.AreEqual(0L, result);
+        Assert.AreEqual(expectedResult, result);
     }
 
     [TestMethod]
