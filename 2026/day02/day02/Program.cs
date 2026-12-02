@@ -1,5 +1,5 @@
 using System.Diagnostics;
-using day02test;
+using day02;
 
 var inputPath = Path.GetFullPath(
     Path.Combine(
