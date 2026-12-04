@@ -50,11 +50,6 @@ public static class Day04
                     }
                 }
 
-                //foreach (var kvp in dictOfChars)
-                //{
-                //    Debug.WriteLine($"Key: {kvp.Key}, Value: {kvp.Value}");
-                //}
-
                 if (dictOfChars.Count == 0)
                 {
                     continue;
@@ -72,8 +67,6 @@ public static class Day04
                     }
                 }
 
-                //here we are ok I think
-                //Debug.WriteLine($"length: {length}, jump: {jump}");
                 bestSoFar = jump;
 
                 jump--;
@@ -81,8 +74,6 @@ public static class Day04
                 continue;
             }
 
-            // Here length is 1, so we cannot get a substring
-            //Debug.WriteLine("length: 1");
             if (barcode.Where(x => x != '?').ToList().Distinct().Count() == 1 || barcode.All(x => x == '?'))
             {
                 bestSoFar = 1;
@@ -99,6 +90,7 @@ public static class Day04
 
     public static int Part2(string input)
     {
-        return 0;
+        input = input.Replace(Environment.NewLine, string.Empty);
+        return Part1(input);
     }
 }
