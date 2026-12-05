@@ -60,8 +60,6 @@ public static class Day02
             return order[b] - order[a];
         });
 
-        Console.WriteLine(new string([.. chars]));
-
         var distance = chars.RemoveAll(x => x == 'r') * 6;
         var currentChar = 'r';
         foreach (char c in new[] { 'v', 'b', 'g', 'y', 'o' })
