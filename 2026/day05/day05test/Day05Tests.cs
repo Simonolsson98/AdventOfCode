@@ -6,7 +6,10 @@ namespace day05test;
 public class Day05Tests
 {
     [TestMethod]
-    [DataRow("", 0)]
+    [DataRow("[9] [*9] [/2] [1->9] [oct] [bksp]", 4268)]
+    [DataRow("[bksp]", 0)]
+    [DataRow("[oct]", 0)]
+    [DataRow("[0->9]", 9)]
     public void Part1_ReturnsExpectedResult(string input, int expectedResult)
     {
         var result = Day05.Part1(input);
