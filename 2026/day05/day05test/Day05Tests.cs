@@ -18,7 +18,7 @@ public class Day05Tests
     }
 
     [TestMethod]
-    [DataRow("", 0)]
+    [DataRow("[9] [*9] [/2] [1->9] [oct] [bksp]", 35332647)]
     public void Part2_ReturnsExpectedResult(string input, int expectedResult)
     {
         var result = Day05.Part2(input);
