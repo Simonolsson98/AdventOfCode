@@ -23,11 +23,17 @@ var part1 = Day05.Part1(input);
 start.Stop();
 
 Console.WriteLine($"Day 05 Solution (Part 1): {part1}");
-Console.WriteLine($"Part 1 execution time: {start.Elapsed.TotalMicroseconds:F2}µs");
+Console.WriteLine($"Part 1 execution time: {FormatElapsed(start.Elapsed)}");
 
 start.Restart();
 var part2 = Day05.Part2(input);
 start.Stop();
 
 Console.WriteLine($"Day 05 Solution (Part 2): {part2}");
-Console.WriteLine($"Part 2 execution time: {start.Elapsed.TotalMicroseconds:F2}µs");
+Console.WriteLine($"Part 2 execution time: {FormatElapsed(start.Elapsed)}");
+
+static string FormatElapsed(TimeSpan elapsed) => elapsed.TotalSeconds >= 1
+    ? $"{elapsed.TotalSeconds:F2}s"
+    : elapsed.TotalMilliseconds >= 1
+        ? $"{elapsed.TotalMilliseconds:F2}ms"
+        : $"{elapsed.TotalMicroseconds:F2}µs";
