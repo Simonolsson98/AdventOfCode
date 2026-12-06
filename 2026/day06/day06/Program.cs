@@ -26,7 +26,7 @@ Console.WriteLine($"Day 06 Solution (Part 1): {part1}");
 Console.WriteLine($"Part 1 execution time: {FormatElapsed(start.Elapsed)}");
 
 start.Restart();
-var part2 = Day06.Part2(input);
+var part2 = Day06.Part2(input, 2026);
 start.Stop();
 
 Console.WriteLine($"Day 06 Solution (Part 2): {part2}");
