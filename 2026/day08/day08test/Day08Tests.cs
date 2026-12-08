@@ -15,7 +15,7 @@ public class Day08Tests
     }
 
     [TestMethod]
-    [DataRow("", "")]
+    [DataRow("Seed: abcde\r\nPassword start: 60\r\nPassword length: 8", "edebcaac")]
     public void Part2_ReturnsExpectedResult(string input, string expectedResult)
     {
         var result = Day08.Part2(input);
