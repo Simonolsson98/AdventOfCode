@@ -6,7 +6,7 @@ namespace day08test;
 public class Day08Tests
 {
     [TestMethod]
-    [DataRow("", "")]
+    [DataRow("Seed: abcde\r\nPassword start: 60\r\nPassword length: 8", "dceacbed")]
     public void Part1_ReturnsExpectedResult(string input, string expectedResult)
     {
         var result = Day08.Part1(input);
