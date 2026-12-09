@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="day12/day12.csproj" />
+  <Project Path="day12test/day12test.csproj" />
+</Solution>
