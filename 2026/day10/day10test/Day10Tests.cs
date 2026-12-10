@@ -9,7 +9,7 @@ public class Day10Tests
     public void Part1_ReturnsExpectedResult(string input, int expectedResult)
     {
         var result = Day10.Part1(input);
-
+        ""
         Assert.AreEqual(expectedResult, result);
     }
 
