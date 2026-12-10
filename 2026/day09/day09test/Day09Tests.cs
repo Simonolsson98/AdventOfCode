@@ -6,12 +6,13 @@ namespace day09test;
 public class Day09Tests
 {
     [TestMethod]
-    [DataRow("", 0)]
+    [DataRow("F-7\r\n|#|\r\nL-J", 50104)]
+    [DataRow("..........\r\n.|.F..|...\r\n..|....-..\r\n...L.F-..J\r\nL...#...-.\r\n.....-...|\r\n..7#L..|..\r\n|.........\r\n..||..-.-.\r\n..........", 1853455)]
     public void Part1_ReturnsExpectedResult(string input, int expectedResult)
     {
         var result = Day09.Part1(input);
 
-        Assert.AreEqual(expectedResult, result);
+        Assert.AreEqual((long) expectedResult, result);
     }
 
     [TestMethod]
