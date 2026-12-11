@@ -1,4 +1,3 @@
-using System.Collections.ObjectModel;
 using System.Diagnostics;
 
 namespace day10;
@@ -107,8 +106,98 @@ public static class Day10
         }
     }
 
-    public static int Part2(string input)
+    private static List<Tuple<int, int>> currentPositions = new List<Tuple<int, int>>();
+
+    public static long Part2(string input)
     {
-        return 0;
+        var regions = input.Split(Environment.NewLine + Environment.NewLine, StringSplitOptions.RemoveEmptyEntries);
+
+        long totalInstructions = 1;
+        foreach (var region in regions)
+        {
+            SolveRegion2(region);
+            totalInstructions *= minimalDistPerRobot.Sum();
+        }
+
+        return totalInstructions;
+    }
+
+    private static void SolveRegion2(string region)
+    {
+        startingPositions.Clear();
+        endingPositions.Clear();
+        minimalDistPerRobot.Clear();
+
+        var lines = region.Split("\n", StringSplitOptions.RemoveEmptyEntries);
+        FindStartingAndEndingPositions(lines);
+
+        currentPositions = [.. startingPositions];
+        var minSteps = BFS(lines, currentPositions);
+        minimalDistPerRobot.Add(minSteps);
+    }
+
+    private static int BFS(string[] lines, List<Tuple<int, int>> startPositions)
+    {
+        static string Key(IEnumerable<Tuple<int, int>> positions) =>
+            string.Join(";", positions.Select(p => $"{p.Item1},{p.Item2}").Order());
+
+        var moves = new Dictionary<char, (int dx, int dy)>
+        {
+            ['N'] = (-1, 0),
+            ['S'] = (1, 0),
+            ['W'] = (0, -1),
+            ['E'] = (0, 1)
+        };
+
+        var queue = new Queue<(List<Tuple<int, int>> positions, int steps)>();
+        var visited = new HashSet<string> { Key(startPositions) };
+        queue.Enqueue((startPositions, 0));
+
+        while (queue.Count > 0)
+        {
+            var (positions, steps) = queue.Dequeue();
+
+            // all positions are at the ending positions
+            if (positions.All(pos => lines[pos.Item1][pos.Item2] == 'S'))
+            {
+                return steps;
+            }
+
+            foreach (var (dx, dy) in moves.Values)
+            {
+                var next = new List<Tuple<int, int>>(positions.Count);
+                var anyMoved = false;
+
+                foreach (var pos in positions)
+                {
+                    var x = pos.Item1 + dx;
+                    var y = pos.Item2 + dy;
+                    Tuple<int, int> posThatGotMoved;
+                    if (x < 0 || x >= lines.Length || y < 0 || y >= lines[x].Length || lines[x][y] == '#')
+                    {
+                        // blocked: this position stays put
+                        next.Add(pos);
+                    }
+                    else
+                    {
+                        next.Add(new Tuple<int, int>(x, y));
+                        posThatGotMoved = new Tuple<int, int>(x, y);
+                        anyMoved = true;
+                    }
+                }
+
+                if (anyMoved && visited.Add(Key(next)))
+                {
+                    queue.Enqueue((next, steps + 1));
+                }
+                else
+                {
+                    // reached a dead end, so skip any moves that have less than the current minimum steps
+                    queue = new Queue<(List<Tuple<int, int>> positions, int steps)>(queue.Where(q => q.steps >= steps));
+                }
+            }
+        }
+
+        return -1;
     }
 }
