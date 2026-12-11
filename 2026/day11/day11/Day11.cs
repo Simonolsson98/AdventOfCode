@@ -6,7 +6,6 @@ public static class Day11
     
     public static long Part1(string input)
     {
-        long accumulator = 2026;
         foreach (var operation in input.Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries))
         {
             if (operation.Contains("if"))
